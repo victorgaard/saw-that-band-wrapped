@@ -4,7 +4,7 @@ import { supabaseClient } from '#/lib/supabase'
 import { GLOBAL_MOCK_DATA } from '#/mocks/global'
 import { createFileRoute } from '@tanstack/react-router'
 
-const username = 'hello'
+const { name, username, picture } = GLOBAL_MOCK_DATA.user
 
 export const Route = createFileRoute('/')({
   component: Home,
@@ -37,5 +37,5 @@ function Home() {
     )
   }
 
-  return <StoryPreview />
+  return <StoryPreview name={name} username={username} picture={picture} />
 }

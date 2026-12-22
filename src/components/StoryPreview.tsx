@@ -1,6 +1,16 @@
+import type { Database } from '#/lib/database.types'
 import { useRef } from 'react'
 
-export function StoryPreview() {
+type StoryPreviewProps = Pick<
+  Database['public']['Tables']['Users']['Row'],
+  'username' | 'name' | 'picture'
+>
+
+export const StoryPreview = ({
+  username,
+  name,
+  picture,
+}: StoryPreviewProps) => {
   const storyRef = useRef<HTMLDivElement>(null)
 
   const handleDownload = async () => {
@@ -29,12 +39,14 @@ export function StoryPreview() {
         <div className="@container h-full max-w-full aspect-9/16 overflow-hidden rounded-xl shadow-2xl">
           <div
             ref={storyRef}
-            className="w-270 h-[1920px] origin-top-left bg-gray-400 flex flex-col justify-between p-16 scale-[calc(100cqh/1920px)]"
+            className="w-270 h-[1920px] origin-top-left bg-gray-400 flex flex-col p-16 scale-[calc(100cqh/1920px)]"
           >
-            <h1 className="text-7xl font-bold text-white">Your Story Title</h1>
-            <p className="text-4xl text-white/90">
-              100% CSS, zero ResizeObserver
-            </p>
+            <h1 className="text-7xl font-bold text-white">
+              Saw that Band Wrapped 2026
+            </h1>
+            <h1 className="text-7xl font-bold text-white">{name}</h1>
+            <h1 className="text-7xl font-bold text-white">{username}</h1>
+            <div className="size-24">{picture && <img src={picture} />}</div>
           </div>
         </div>
       </div>
