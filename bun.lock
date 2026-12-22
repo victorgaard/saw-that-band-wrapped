@@ -11,6 +11,7 @@
         "@tanstack/react-query": "^5.108.9",
         "@tanstack/react-router": "1.171.0",
         "@tanstack/react-router-devtools": "1.167.5",
+        "html-to-image": "^2.3.1",
         "react": "^19.2.0",
         "react-dom": "^19.2.0",
         "supabase": "^3.7.0",
@@ -560,6 +561,8 @@
     "graceful-fs": ["graceful-fs@4.2.12", "", {}, "sha512-iuyGF2E4oafQfPsRrG2wtY2ILupMhvtdrhzrxB+0VcjsPpSPttpfYdjnGFGsTi5MaJFjI1jOKHPQ6UTbTj9TAw=="],
 
     "has-flag": ["has-flag@4.0.0", "", {}, "sha512-EykJT/Q1KjTWctppgIAgfSO0tKVuZUjhgMr17kqTumMl6Afv3EISleU7qZUzoXDFTAHTDC4NOoG/ZxU3EvlMPQ=="],
+
+    "html-to-image": ["html-to-image@2.3.1", "", {}, "sha512-rXdnDbmWsLG0meHe6FAACat2mmC3YM8+P6BQiAARz6xylDG/0hJNrFl4FHc9XohDD1mrzFNXGrptglwIPWR6UA=="],
 
     "iceberg-js": ["iceberg-js@0.8.1", "", {}, "sha512-1dhVQZXhcHje7798IVM+xoo/1ZdVfzOMIc8/rgVSijRK38EDqOJoGula9N/8ZI5RD8QTxNQtK/Gozpr+qUqRRA=="],
 

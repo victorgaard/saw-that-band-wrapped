@@ -1,14 +1,41 @@
+import { StoryPreview } from '#/components/StoryPreview'
+import { isDev } from '#/lib/environment'
+import { supabaseClient } from '#/lib/supabase'
+import { GLOBAL_MOCK_DATA } from '#/mocks/global'
 import { createFileRoute } from '@tanstack/react-router'
 
-export const Route = createFileRoute('/')({ component: Home })
+const username = 'hello'
+
+export const Route = createFileRoute('/')({
+  component: Home,
+  pendingComponent: () => <>Loading...</>,
+  loader: async ({ context }) =>
+    await context.queryClient.query({
+      queryKey: ['user', { username }],
+      queryFn: async () => {
+        if (isDev) return { status: 'success', data: [GLOBAL_MOCK_DATA] }
+
+        const { data, error } = await supabaseClient
+          .from('Users')
+          .select()
+          .match({ username })
+
+        if (error) return { status: 'error', error: error.message }
+
+        return { status: 'success', data }
+      },
+      staleTime: 'static',
+    }),
+})
 
 function Home() {
-  return (
-    <div className="p-8 bg-gray-200">
-      <h1 className="text-4xl font-bold">Welcome to TanStack Start</h1>
-      <p className="mt-4 text-lg">
-        Edit <code>src/routes/index.tsx</code> to get started. aheioiapoe
-      </p>
-    </div>
-  )
+  const result = Route.useLoaderData()
+
+  if (result.status === 'error') {
+    return (
+      <div className="text-red-500">Failed to load user: {result.error}</div>
+    )
+  }
+
+  return <StoryPreview />
 }

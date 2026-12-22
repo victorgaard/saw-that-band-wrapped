@@ -8,9 +8,7 @@ import {
 } from '@tanstack/react-query'
 import { DefaultError, DefaultNotFound } from '@/components/Default'
 
-const handleApiError = (error: Error) => {
-  console.log({ error })
-}
+const handleApiError = (error: Error) => console.log({ error })
 
 export function getRouter() {
   const queryClient = new QueryClient({
@@ -28,6 +26,7 @@ export function getRouter() {
     scrollRestoration: true,
     defaultPreload: 'intent',
     defaultPreloadStaleTime: 0,
+    defaultPendingMs: 0,
     defaultNotFoundComponent: DefaultNotFound,
     defaultErrorComponent: DefaultError,
     Wrap: ({ children }) => (
