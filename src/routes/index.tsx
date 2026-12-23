@@ -1,41 +1,30 @@
 import { StoryPreview } from '#/components/StoryPreview'
-import { isDev } from '#/lib/environment'
-import { supabaseClient } from '#/lib/supabase'
-import { GLOBAL_MOCK_DATA } from '#/mocks/global'
+import { bandsQueryOptions, userQueryOptions } from '#/lib/query'
 import { createFileRoute } from '@tanstack/react-router'
+import z from 'zod'
 
-const { user, bands } = GLOBAL_MOCK_DATA
+const usernameSchema = z.object({
+  username: z.string().trim().optional(),
+})
 
 export const Route = createFileRoute('/')({
   component: Home,
   pendingComponent: () => <>Loading...</>,
-  loader: async ({ context }) =>
-    await context.queryClient.query({
-      queryKey: ['user', { username: user.username }],
-      queryFn: async () => {
-        if (isDev) return { status: 'success', data: [GLOBAL_MOCK_DATA] }
+  validateSearch: usernameSchema,
+  loaderDeps: ({ search: { username } }) => ({ username }),
+  loader: async ({ context, deps }) => {
+    if (!deps.username) return { user: undefined, bands: undefined }
 
-        const { data, error } = await supabaseClient
-          .from('Users')
-          .select()
-          .match({ username: user.username })
-
-        if (error) return { status: 'error', error: error.message }
-
-        return { status: 'success', data }
-      },
-      staleTime: 'static',
-    }),
+    const user = await context.queryClient.query(
+      userQueryOptions(deps.username),
+    )
+    const bands = await context.queryClient.query(bandsQueryOptions(user.id))
+    return { user, bands }
+  },
 })
 
 function Home() {
-  const userData = Route.useLoaderData()
-
-  if (userData.status === 'error') {
-    return (
-      <div className="text-red-500">Failed to load user: {userData.error}</div>
-    )
-  }
-
+  const { user, bands } = Route.useLoaderData()
+  if (!user) return <>Nothing</>
   return <StoryPreview data={{ user, bands }} />
 }

@@ -1,7 +1,7 @@
 import type { Json, Tables } from './database.types'
 
 type User = Tables<'Users'>
-type Band = Omit<Tables<'Bands'>, 'user_id'>
+type Band = Tables<'Bands'>
 
 export type ConcertJson = {
   date: string
