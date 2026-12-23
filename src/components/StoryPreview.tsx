@@ -1,16 +1,19 @@
-import type { Database } from '#/lib/database.types'
+import { buildConcertsWrapped } from '#/lib/wrappedHelper'
+import type {
+  BandWrappedSummary,
+  ConcertsWrapped,
+  ConcertYearItem,
+  WrappedInput,
+} from '#/lib/wrappedHelper'
 import { useRef } from 'react'
 
-type StoryPreviewProps = Pick<
-  Database['public']['Tables']['Users']['Row'],
-  'username' | 'name' | 'picture'
->
+type StoryPreviewProps = {
+  data: WrappedInput
+}
 
-export const StoryPreview = ({
-  username,
-  name,
-  picture,
-}: StoryPreviewProps) => {
+export const StoryPreview = ({ data }: StoryPreviewProps) => {
+  const wrapped: ConcertsWrapped = buildConcertsWrapped(2026, data)
+
   const storyRef = useRef<HTMLDivElement>(null)
 
   const handleDownload = async () => {
@@ -41,12 +44,71 @@ export const StoryPreview = ({
             ref={storyRef}
             className="w-270 h-[1920px] origin-top-left bg-gray-400 flex flex-col p-16 scale-[calc(100cqh/1920px)]"
           >
-            <h1 className="text-7xl font-bold text-white">
-              Saw that Band Wrapped 2026
-            </h1>
-            <h1 className="text-7xl font-bold text-white">{name}</h1>
-            <h1 className="text-7xl font-bold text-white">{username}</h1>
-            <div className="size-24">{picture && <img src={picture} />}</div>
+            <section className="text-4xl">
+              <header>
+                {wrapped.user.picture && (
+                  <img
+                    src={wrapped.user.picture}
+                    alt={wrapped.user.username}
+                    width={64}
+                    height={64}
+                  />
+                )}
+                <div>
+                  <h1>{wrapped.user.username} — 2026 Concerts Wrapped</h1>
+                  <p>Account age: {wrapped.user.accountAge.formatted}</p>
+                </div>
+              </header>
+              <div>
+                <h2>Most Common Genre</h2>
+                <p>
+                  {wrapped.mostCommonGenre.genre ?? 'N/A'} (
+                  {wrapped.mostCommonGenre.count})
+                </p>
+              </div>
+              <div>
+                <h2>2026 Concerts ({wrapped.concerts.length})</h2>
+                <ul>
+                  {wrapped.concerts.map((concert: ConcertYearItem) => (
+                    <li
+                      key={`${concert.bandId}-${concert.date}-${concert.location}`}
+                    >
+                      <img
+                        src={concert.picture}
+                        alt={concert.bandName}
+                        width={40}
+                        height={40}
+                      />
+                      <span>{concert.bandName}</span>
+                      <span>{concert.date}</span>
+                      <span>{concert.location}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h2>
+                  Repeated Bands ({wrapped.bandsWhoRepeatedConcerts.length})
+                </h2>
+                <ul>
+                  {wrapped.bandsWhoRepeatedConcerts.map((bandName: string) => (
+                    <li key={bandName}>{bandName}</li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h2>Bands & Locations</h2>
+                <ul>
+                  {wrapped.bandsSummary.map((summary: BandWrappedSummary) => (
+                    <li key={summary.bandId}>
+                      <span>{summary.bandName}</span>
+                      <span>{summary.uniqueLocationsInYear.join(', ')}</span>
+                      {summary.repeatedConcertInYear && <span>Repeated</span>}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </section>
           </div>
         </div>
       </div>

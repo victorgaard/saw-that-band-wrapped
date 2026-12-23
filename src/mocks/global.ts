@@ -46,7 +46,7 @@ export const GLOBAL_MOCK_DATA = {
         'https://i.scdn.co/image/ab6761610000e5eb7bc099045ff0a57585718e7b',
       concerts: [
         {
-          date: '05-08-2016',
+          date: '05-08-2026',
           location: 'Wacken',
         },
       ],
@@ -85,11 +85,11 @@ export const GLOBAL_MOCK_DATA = {
           location: 'São Paulo',
         },
         {
-          date: '05-08-2016',
+          date: '05-08-`',
           location: 'Wacken',
         },
         {
-          date: '04-09-2016',
+          date: '04-09-2026',
           location: 'São Paulo',
         },
         {
